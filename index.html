@@ -1,42 +1,149 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Will you be my Valentine?🥹❤️" />
-  <meta name="author" content="Anish" />
-  <meta name="google-site-verification" content="A9PEz5S-vxuNEG2xsGVK1IdfeP5FBflKWeKKLMVwgzo" />
-  <meta name="msvalidate.01" content="D919EEC68AFB633DFFC35FA2609D73A8" />
-  <meta name="robots" content="index, follow" />
-  <meta name="og:title" content="Be my Valentine?❤️" />
-  <meta name="og:description" content="Will you be my Valentine?🥹❤️" />
-  <meta name="og:image" content="https://i.imgur.com/8q884zIl.png" />
-  <meta name="og:url" content="https://formyvalentine.netlify.app/" />
-  <meta name="og:site_name" content="Be my Valentine?❤️" />
-  <meta name="og:type" content="website" />
-  <meta name="twitter:title" content="Be my Valentine?❤️" />
-  <meta name="twitter:description" content="Will you be my Valentine?🥹❤️" />
-  <meta name="twitter:image" content="https://i.imgur.com/8q884zIl.png" />
-  <meta name="twitter:url" content="https://formyvalentine.netlify.app/" />
-  <meta name="twitter:creator" content="@xevenbiswas" />
-  <title>Be my Valentine?</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "kwx3exx6k9");
-</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be my Valentine? ❤️</title>
+    <!-- Aesthetic Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffebee; /* Soft Pink */
+            font-family: 'Quicksand', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .gif-container img {
+            width: 200px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #noBtn {
+            background-color: #757575;
+            color: white;
+            position: absolute; /* Needed for the movement effect */
+            right: -60px;
+        }
+
+        .celebration {
+            display: none;
+        }
+
+        /* Floating hearts animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
 
+    <div class="container" id="mainCard">
+        <div class="gif-container">
+            <!-- Cute Panda/Bear GIF -->
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ6NHR4eXh4eXh4eXh4eXh4eXh4eXh4eXh4eXh4eXh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpNUMo/giphy.gif" alt="Cute GIF" id="mainGif">
+        </div>
+        <h1 id="question">Will you be my Valentine? 🥹❤️</h1>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="showLove()">Yes</button>
+            <button id="noBtn" onmouseover="dodge()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function showLove() {
+            const card = document.getElementById('mainCard');
+            const gif = document.getElementById('mainGif');
+            const question = document.getElementById('question');
+            
+            // Change content after clicking Yes
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHYzeXN4Y3F4eXh4eXh4eXh4eXh4eXh4eXh4eXh4eXh4eXh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l4pTdcifPKUYMDRIs/giphy.gif";
+            question.innerHTML = "Yayyy! Hehe, I love you! ❤️✨";
+            document.querySelector('.btn-group').style.display = 'none';
+            
+            // Start heart rain
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    </script>
+</body>
 </html>
